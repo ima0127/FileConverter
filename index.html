@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileConverter Ima — Conversor de Documentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background mesh -->
+  <div class="bg-mesh"></div>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 6C4 4.89543 4.89543 4 6 4H16L24 12V22C24 23.1046 23.1046 24 22 24H6C4.89543 24 4 23.1046 4 22V6Z" stroke="url(#grad)" stroke-width="1.5"/>
+          <path d="M16 4L24 12H18C16.8954 12 16 11.1046 16 10V4Z" stroke="url(#grad)" stroke-width="1.5"/>
+          <path d="M9 16L12 19L19 12" stroke="url(#grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>FileConverter</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">Conversión de documentos · 100% privado</div>
+    <h1 class="hero-title">Convierte tus archivos<br/><span class="gradient-text">sin complicaciones</span></h1>
+    <p class="hero-sub">Word a PDF, dividir PDFs y PDF a Word. Todo en tu navegador, nada se sube a ningún servidor.</p>
+  </section>
+
+  <!-- Tool Cards -->
+  <main class="tools-grid">
+
+    <!-- Tool 1: Word → PDF -->
+    <div class="tool-card" id="card-word2pdf">
+      <div class="tool-header">
+        <div class="tool-icon" style="--c1:#a78bfa;--c2:#818cf8">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h2 class="tool-title">Word → PDF</h2>
+          <p class="tool-desc">Convierte archivos .docx a PDF en segundos</p>
+        </div>
+      </div>
+
+      <div class="drop-zone" id="dz-word2pdf" data-tool="word2pdf">
+        <div class="drop-inner">
+          <div class="drop-icon">📄</div>
+          <p class="drop-text">Arrastra tu archivo <strong>.docx</strong> aquí</p>
+          <p class="drop-hint">o haz clic para seleccionar</p>
+          <input type="file" id="input-word2pdf" accept=".docx" hidden />
+        </div>
+      </div>
+
+      <div class="file-info hidden" id="info-word2pdf">
+        <div class="file-name" id="fname-word2pdf"></div>
+        <div class="file-size" id="fsize-word2pdf"></div>
+      </div>
+
+      <div class="progress-bar hidden" id="prog-word2pdf">
+        <div class="progress-fill" id="progfill-word2pdf"></div>
+      </div>
+
+      <button class="btn-convert hidden" id="btn-word2pdf" data-tool="word2pdf">
+        <span>Convertir a PDF</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="result hidden" id="result-word2pdf"></div>
+    </div>
+
+    <!-- Tool 2: Split PDF -->
+    <div class="tool-card" id="card-splitpdf">
+      <div class="tool-header">
+        <div class="tool-icon" style="--c1:#38bdf8;--c2:#34d399">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="1.5">
+            <rect x="2" y="3" width="8" height="18" rx="2"/>
+            <rect x="14" y="3" width="8" height="18" rx="2"/>
+            <path d="M10 12h4"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h2 class="tool-title">Dividir PDF</h2>
+          <p class="tool-desc">Extrae páginas o rangos de un PDF</p>
+        </div>
+      </div>
+
+      <div class="drop-zone" id="dz-splitpdf" data-tool="splitpdf">
+        <div class="drop-inner">
+          <div class="drop-icon">📑</div>
+          <p class="drop-text">Arrastra tu archivo <strong>.pdf</strong> aquí</p>
+          <p class="drop-hint">o haz clic para seleccionar</p>
+          <input type="file" id="input-splitpdf" accept=".pdf" hidden />
+        </div>
+      </div>
+
+      <div class="file-info hidden" id="info-splitpdf">
+        <div class="file-name" id="fname-splitpdf"></div>
+        <div class="file-size" id="fsize-splitpdf"></div>
+        <div class="page-count" id="pages-splitpdf"></div>
+      </div>
+
+      <div class="split-options hidden" id="opts-splitpdf">
+        <label class="opt-label">Modo de división</label>
+        <div class="opt-tabs">
+          <button class="opt-tab active" data-mode="range">Por rango</button>
+          <button class="opt-tab" data-mode="all">Páginas individuales</button>
+          <button class="opt-tab" data-mode="every">Cada N páginas</button>
+        </div>
+
+        <div class="opt-panel" id="panel-range">
+          <div class="range-input-group">
+            <input type="text" id="range-input" placeholder="ej: 1-3, 5, 7-9" class="range-input" />
+            <span class="range-hint">Usa comas para múltiples rangos</span>
+          </div>
+        </div>
+
+        <div class="opt-panel hidden" id="panel-all">
+          <p class="opt-note">Se generará un PDF por cada página del documento.</p>
+        </div>
+
+        <div class="opt-panel hidden" id="panel-every">
+          <div class="range-input-group">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:14px;color:var(--text-muted)">Cada</span>
+              <input type="number" id="every-input" value="2" min="1" class="range-input" style="width:70px;text-align:center" />
+              <span style="font-size:14px;color:var(--text-muted)">páginas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-bar hidden" id="prog-splitpdf">
+        <div class="progress-fill" id="progfill-splitpdf"></div>
+      </div>
+
+      <button class="btn-convert hidden" id="btn-splitpdf" data-tool="splitpdf">
+        <span>Dividir PDF</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="result hidden" id="result-splitpdf"></div>
+    </div>
+
+    <!-- Tool 3: PDF → Word -->
+    <div class="tool-card" id="card-pdf2word">
+      <div class="tool-header">
+        <div class="tool-icon" style="--c1:#fb923c;--c2:#f472b6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#g3)" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M9 13h1l1 4 1-4h1"/>
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h2 class="tool-title">PDF → Word</h2>
+          <p class="tool-desc">Usa ConvertAPI para convertir PDF a .docx</p>
+        </div>
+      </div>
+
+      <!-- API Key setup -->
+      <div class="apikey-section" id="apikey-section">
+        <div class="apikey-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span>Requiere tu API Key de <a href="https://www.convertapi.com/" target="_blank" rel="noopener">ConvertAPI</a> (gratis: 250 conversiones/mes)</span>
+        </div>
+        <div class="apikey-input-row">
+          <input type="password" id="convertapi-key" placeholder="Tu Secret Key de ConvertAPI..." class="apikey-input" />
+          <button class="btn-save-key" id="btn-save-key">Guardar</button>
+        </div>
+        <p class="apikey-saved hidden" id="apikey-saved">✓ API Key guardada en este navegador</p>
+      </div>
+
+      <div class="drop-zone" id="dz-pdf2word" data-tool="pdf2word">
+        <div class="drop-inner">
+          <div class="drop-icon">📋</div>
+          <p class="drop-text">Arrastra tu archivo <strong>.pdf</strong> aquí</p>
+          <p class="drop-hint">o haz clic para seleccionar</p>
+          <input type="file" id="input-pdf2word" accept=".pdf" hidden />
+        </div>
+      </div>
+
+      <div class="file-info hidden" id="info-pdf2word">
+        <div class="file-name" id="fname-pdf2word"></div>
+        <div class="file-size" id="fsize-pdf2word"></div>
+      </div>
+
+      <div class="progress-bar hidden" id="prog-pdf2word">
+        <div class="progress-fill" id="progfill-pdf2word"></div>
+      </div>
+
+      <button class="btn-convert hidden" id="btn-pdf2word" data-tool="pdf2word">
+        <span>Convertir a Word</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="result hidden" id="result-pdf2word"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Created by Ismael Peralta 2026</p>
+    <p>Tus archivos nunca abandonan tu navegador · <a href="https://github.com" target="_blank">Ver en GitHub</a></p>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
